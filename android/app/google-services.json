@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "501273590416",
+    "project_id": "inspireme-ecb0b",
+    "storage_bucket": "inspireme-ecb0b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:501273590416:android:1007c1a2a557f3a92ab615",
+        "android_client_info": {
+          "package_name": "com.example.inspire_me"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzTpXE8mMWmDBy1Jd-aXEJIYbg1BNtEL4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

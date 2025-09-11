@@ -16,7 +16,7 @@ class FavouriteScreen extends StatelessWidget{
           SizedBox(height: 9),
           Center(
             child: Text(
-              "Favourites",
+              "Favorites",
               style: TextStyle(
                 color: AppColors.appWhiteColor,
                 fontWeight: FontWeight.bold,
@@ -25,6 +25,7 @@ class FavouriteScreen extends StatelessWidget{
             ),
           ),
           SizedBox(height: 20),
+          favQoutesList.isEmpty ? noFavWidget(context) :
           Expanded(child: ListView.builder(
             itemCount: favQoutesList.length,
             itemBuilder:(context,index){
@@ -83,5 +84,32 @@ class FavouriteScreen extends StatelessWidget{
         ],
       ),
     );
+  }
+
+  Widget noFavWidget(BuildContext context){
+     return Container(
+      width: MediaQuery.of(context).size.width,
+      height: 250,
+      margin: EdgeInsets.only(right:20,left: 20,bottom: 20,top:60),
+      padding: EdgeInsets.all(7),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(30),
+        gradient: LinearGradient(
+          colors: [
+            AppColors.appQouteBoxColor,
+            const Color.fromARGB(255, 125, 64, 147),
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.star,color: AppColors.appWhiteColor,size: 120,),
+          Text("No Favorites Yet",style: TextStyle(color: AppColors.appWhiteColor,fontWeight: FontWeight.bold),)
+        ]),
+     );
   }
 }

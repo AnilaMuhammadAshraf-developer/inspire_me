@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:inspire_me/providers/qoute_provider.dart';
+import 'package:inspire_me/providers/theme_provider.dart';
 import 'package:inspire_me/utils/app_colors.dart';
 import 'package:inspire_me/utils/app_dialogs.dart';
 import 'package:inspire_me/widgets/gradient_background.dart';
@@ -20,11 +21,10 @@ class _HomeScreenState extends State<HomeScreen> {
   String quote = "Click the button to generate a quote!";
   String author = "";
   bool _defaultShow = false;
-  bool _isFavIconColor=false;
+  bool _isFavIconColor = false;
 
   Future<void> getQoute() async {
     setState(() {
-      
       _loading = true;
     });
 
@@ -34,11 +34,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-    
+
       setState(() {
         _loading = false;
         _defaultShow = true;
-         _isFavIconColor=false;
+        _isFavIconColor = false;
         quote = data[0]['q'];
         author = data[0]['a'];
       });
@@ -56,26 +56,26 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void makeFav(qouteProvider) {
-    qouteProvider.add(quote,author);
+    qouteProvider.add(quote, author);
     if (qouteProvider.isAdd == 1) {
       AppDialogs().showCustomDialog(
         context,
         "Success",
-        "Qoute added to your favourite list Successfully.",
+        "Qoute added to your favorite list Successfully.",
         (context) => onDialogTap(context),
       );
       setState(() {
-        _isFavIconColor=true;
+        _isFavIconColor = true;
       });
     } else {
       AppDialogs().showCustomDialog(
         context,
         "Success",
-        "Qoute removed from your favourite list Successfully.",
+        "Qoute removed from your favorite list Successfully.",
         (context) => onDialogTap(context),
       );
-       setState(() {
-        _isFavIconColor=false;
+      setState(() {
+        _isFavIconColor = false;
       });
     }
   }
@@ -83,19 +83,34 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final qouteProvider = Provider.of<QouteProvider>(context, listen: false);
+    final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     return GradientBackground(
       child: Column(
         children: [
           SizedBox(height: 9),
-          Center(
-            child: Text(
-              "Home",
-              style: TextStyle(
-                color: AppColors.appWhiteColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 30,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "Home",
+                style: TextStyle(
+                  color: AppColors.appWhiteColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 30,
+                ),
               ),
-            ),
+            SizedBox(width: 20,),
+              Consumer<ThemeProvider>(
+                builder: (context, child, provider) {
+                  return Switch(
+                    value: themeProvider.isDark,
+                    onChanged: (value) {
+                      themeProvider.toggleTheme(value);
+                    },
+                  );
+                },
+              ),
+            ],
           ),
           SizedBox(height: 20),
           qouteBox(context, qouteProvider),
@@ -133,8 +148,9 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Stack(
             children: [
-             Padding(padding: EdgeInsets.only(top:35,right: 5,left: 5),
-               child:Text(
+              Padding(
+                padding: EdgeInsets.only(top: 35, right: 5, left: 5),
+                child: Text(
                   quote,
                   style: TextStyle(
                     color: AppColors.appWhiteColor,
@@ -142,7 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   textAlign: TextAlign.start,
                 ),
-             ),
+              ),
               _defaultShow
                   ? Positioned(
                     top: 0,
@@ -151,7 +167,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: IconButton(
                       onPressed: () => makeFav(qouteProvider),
                       icon: Icon(
-                        _isFavIconColor ? Icons.favorite  : Icons.favorite_outline,
+                        _isFavIconColor
+                            ? Icons.favorite
+                            : Icons.favorite_outline,
                         color: AppColors.appWhiteColor,
                       ),
                     ),

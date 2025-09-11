@@ -11,14 +11,10 @@ class AppList {
       "screen": HomeScreen(),
     },
     {
-      "label": "Favourites",
+      "label": "Favorites",
       "icon": Icon(Icons.favorite, color: AppColors.appWhiteColor),
       "screen": FavouriteScreen(),
     },
-    // {
-    //   "label": "Share",
-    //   "icon": Icon(Icons.share_sharp, color: AppColor.appWhiteColor),
-    //   "screen": HomeScreen(),
-    // },
+    
   ];
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inspire_me/providers/qoute_provider.dart';
 import 'package:inspire_me/providers/theme_provider.dart';
 import 'package:inspire_me/screens/home.dart';
+import 'package:inspire_me/screens/login.dart';
 import 'package:inspire_me/screens/master.dart';
 import 'package:inspire_me/screens/splash.dart';
 import 'package:inspire_me/utils/app_strings.dart';
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.light(), 
       darkTheme: ThemeData.dark(),
       themeMode: themeProvider.themeMode,
-      home: MasterScreen(),
+      home: LoginScreen(),
     );
   }
 }

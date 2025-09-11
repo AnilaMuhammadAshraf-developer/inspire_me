@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:inspire_me/providers/qoute_provider.dart';
 import 'package:inspire_me/providers/theme_provider.dart';
+import 'package:inspire_me/providers/user_provider.dart';
 import 'package:inspire_me/utils/app_colors.dart';
 import 'package:inspire_me/utils/app_dialogs.dart';
 import 'package:inspire_me/widgets/custom_button.dart';
@@ -59,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void makeFav(qouteProvider) {
     qouteProvider.add(quote, author);
     if (qouteProvider.isAdd == 1) {
-      AppDialogs().showCustomDialog(
+      AppDialogs.showCustomDialog(
         context,
         "Success",
         "Qoute added to your favorite list Successfully.",
@@ -69,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _isFavIconColor = true;
       });
     } else {
-      AppDialogs().showCustomDialog(
+      AppDialogs.showCustomDialog(
         context,
         "Success",
         "Qoute removed from your favorite list Successfully.",
@@ -83,6 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
     final qouteProvider = Provider.of<QouteProvider>(context, listen: false);
     final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     return GradientBackground(
@@ -114,6 +116,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           SizedBox(height: 20),
+          Center(
+            child: Text("LoggedIn User: ${userProvider.userEmail}"),
+          ),
           qouteBox(context, qouteProvider),
           SizedBox(height: 20),
           _loading

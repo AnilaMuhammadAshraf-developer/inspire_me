@@ -23,8 +23,10 @@ class CustomBottomBar extends StatelessWidget{
     elevation: 0, 
       currentIndex: selectedIndex,
          type: BottomNavigationBarType.fixed,
-         selectedItemColor: AppColors.appWhiteColor,
+         selectedItemColor: AppColors.appQouteBoxColor,
          unselectedItemColor: AppColors.appWhiteColor,
+         showSelectedLabels: true,
+         
       onTap: onTap,
       items:List.generate(AppList.bottomList.length,(index){
         var item=AppList.bottomList[index];

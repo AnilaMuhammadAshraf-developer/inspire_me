@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:inspire_me/screens/login.dart';
 import 'package:inspire_me/screens/master.dart';
 import 'package:inspire_me/utils/app_colors.dart';
 import 'package:inspire_me/utils/app_strings.dart';
@@ -34,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen>
     Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => MasterScreen()),
+        MaterialPageRoute(builder: (context) => LoginScreen()),
       );
     });
   }

@@ -6,5 +6,6 @@ class AppColors {
   static const Color appWhiteColor = Colors.white;
   static const Color appQouteBoxColor = Color(0xFF392356);
   static const Color appBtnColor = Color(0xFF773ABE);
-    static const Color appTextFieldColor = Color(0xFF5C2C76);
+  static const Color appTextFieldColor = Color(0xFF5C2C76);
+  static const Color appRedColor = Colors.red;
 }

@@ -6,6 +6,7 @@ import 'package:inspire_me/providers/qoute_provider.dart';
 import 'package:inspire_me/providers/theme_provider.dart';
 import 'package:inspire_me/utils/app_colors.dart';
 import 'package:inspire_me/utils/app_dialogs.dart';
+import 'package:inspire_me/widgets/custom_button.dart';
 import 'package:inspire_me/widgets/gradient_background.dart';
 import 'package:provider/provider.dart';
 
@@ -119,7 +120,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ? CircularProgressIndicator(color: AppColors.appWhiteColor)
               : SizedBox.shrink(),
           SizedBox(height: 10),
-          customButton(context),
+          CustomButton(label: "Get New Qoute", onTap:getQoute,),
+        
         ],
       ),
     );
@@ -193,29 +195,5 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget customButton(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      height: 50,
-      margin: EdgeInsets.all(10),
-      padding: EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
-        color: AppColors.appBtnColor,
-      ),
-      child: InkWell(
-        onTap: getQoute,
-        child: Center(
-          child: Text(
-            "Get New Qoute",
-            style: TextStyle(
-              color: AppColors.appWhiteColor,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  
 }

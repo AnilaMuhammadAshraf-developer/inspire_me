@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inspire_me/screens/favourite.dart';
 import 'package:inspire_me/screens/home.dart';
 import 'package:inspire_me/utils/app_colors.dart';
 
@@ -12,7 +13,7 @@ class AppList {
     {
       "label": "Favourites",
       "icon": Icon(Icons.favorite, color: AppColors.appWhiteColor),
-      "screen": HomeScreen(),
+      "screen": FavouriteScreen(),
     },
     // {
     //   "label": "Share",

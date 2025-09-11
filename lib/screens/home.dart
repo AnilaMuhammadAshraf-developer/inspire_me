@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void makeFav(qouteProvider) {
-    qouteProvider.add(quote);
+    qouteProvider.add(quote,author);
     if (qouteProvider.isAdd == 1) {
       AppDialogs().showCustomDialog(
         context,
@@ -133,17 +133,16 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Stack(
             children: [
-              Padding(
-                padding: EdgeInsets.only(top: 40, right: 10, left: 10),
-                child: Text(
+             Padding(padding: EdgeInsets.only(top:35,right: 5,left: 5),
+               child:Text(
                   quote,
                   style: TextStyle(
                     color: AppColors.appWhiteColor,
                     fontSize: 19,
                   ),
-                  textAlign: TextAlign.center,
+                  textAlign: TextAlign.start,
                 ),
-              ),
+             ),
               _defaultShow
                   ? Positioned(
                     top: 0,

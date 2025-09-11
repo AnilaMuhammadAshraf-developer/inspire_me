@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inspire_me/providers/qoute_provider.dart';
+import 'package:inspire_me/screens/home.dart';
+import 'package:inspire_me/screens/master.dart';
 import 'package:inspire_me/screens/splash.dart';
 import 'package:inspire_me/utils/app_strings.dart';
 import 'package:provider/provider.dart';
@@ -28,7 +30,7 @@ class MyApp extends StatelessWidget{
     return MaterialApp(
       debugShowCheckedModeBanner: false,
          title: AppStrings.appTitle,
-         home: SplashScreen(),
+         home: MasterScreen(),
     );
   }
 }

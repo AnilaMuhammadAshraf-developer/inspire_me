@@ -5,10 +5,10 @@ class QouteProvider with ChangeNotifier{
   int _isAdd=0;
   int  get isAdd => _isAdd;
 
- void add(String text){
+ void add(String qoute,String author){
 
    var existingItem = qouteFavList.firstWhere(
-    (item) => item["qoute"] == text,
+    (item) => item["qoute"] == qoute,
     orElse: () => {}, 
   );
     
@@ -20,7 +20,8 @@ class QouteProvider with ChangeNotifier{
        int newId = qouteFavList.isEmpty ? 1 : qouteFavList.last["id"] + 1;
    qouteFavList.add({
     "id":newId,
-    "qoute":text
+    "qoute":qoute,
+    "author":author
    });
   }
  } 

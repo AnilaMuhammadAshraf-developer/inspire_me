@@ -86,39 +86,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final qouteProvider = Provider.of<QouteProvider>(context, listen: false);
-    final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    
     return GradientBackground(
       child: Column(
         children: [
           SizedBox(height: 9),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "Home",
-                style: TextStyle(
-                  color: AppColors.appWhiteColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 30,
-                ),
-              ),
-            SizedBox(width: 20,),
-              Consumer<ThemeProvider>(
-                builder: (context, child, provider) {
-                  return Switch(
-                    value: themeProvider.isDark,
-                    onChanged: (value) {
-                      themeProvider.toggleTheme(value);
-                    },
-                  );
-                },
-              ),
-            ],
-          ),
-          SizedBox(height: 20),
-          Center(
-            child: Text("LoggedIn User: ${userProvider.userEmail}"),
-          ),
+        
+         
           qouteBox(context, qouteProvider),
           SizedBox(height: 20),
           _loading
